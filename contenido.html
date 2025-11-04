@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ASIR Docs - Contenido Técnico</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AS</div>
+        <h1>ASIR Docs</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="contenido.html">Contenido</a></li>
+          <li><a href="recursos.html">Recursos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Documentación Técnica</h2>
+      <p>En esta sección encontrarás material formativo, ejemplos prácticos y esquemas sobre los principales módulos de
+        1º ASIR: redes, sistemas, scripting y virtualización.</p>
+
+
+      <section>
+        <h3>🌐 Redes y Direccionamiento</h3>
+        <p>En un entorno de red, cada dispositivo necesita una dirección IP única para comunicarse. A continuación, un
+          ejemplo básico de configuración manual en Linux:</p>
+
+        <pre><code>ip addr add 192.168.10.10/24 dev eth0
+ip route add default via 192.168.10.1
+ping -c 3 8.8.8.8</code></pre>
+
+        <p>En este ejemplo:</p>
+        <ul>
+          <li><strong>ip addr add</strong>: asigna la IP local.</li>
+          <li><strong>ip route add default</strong>: define la puerta de enlace.</li>
+          <li><strong>ping</strong>: comprueba la conectividad externa.</li>
+        </ul>
+
+        <h4>Comparativa de Protocolos</h4>
+        <table border="1" style="border-collapse:collapse; width:100%; text-align:left;">
+          <thead>
+            <tr>
+              <th>Protocolo</th>
+              <th>Capa OSI</th>
+              <th>Función principal</th>
+              <th>Ejemplo de uso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HTTP</td>
+              <td>Aplicación</td>
+              <td>Transmisión de páginas web</td>
+              <td>Navegadores y servidores web</td>
+            </tr>
+            <tr>
+              <td>DNS</td>
+              <td>Aplicación</td>
+              <td>Resolución de nombres</td>
+              <td>Traduce <em>www.asir.com</em> → IP</td>
+            </tr>
+            <tr>
+              <td>TCP</td>
+              <td>Transporte</td>
+              <td>Comunicación fiable</td>
+              <td>Conexión HTTP, SSH, SMTP</td>
+            </tr>
+            <tr>
+              <td>IP</td>
+              <td>Red</td>
+              <td>Direccionamiento y enrutamiento</td>
+              <td>Paquetes entre routers</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+
+      <section>
+        <h3>💻 Administración de Sistemas</h3>
+        <p>Gestión de servicios en Linux mediante <code>systemd</code>:</p>
+
+        <pre><code>sudo systemctl status ssh
+sudo systemctl enable --now nginx
+sudo systemctl restart mysql</code></pre>
+
+        <p>El siguiente esquema muestra la relación entre los componentes del modelo cliente-servidor:</p>
+
+        <pre><code>
+┌──────────────┐        Petición (HTTP)       ┌──────────────┐
+│  Navegador   │ ──────────────────────────▶ │  Servidor Web │
+│ (Cliente)    │                              │ (Apache/Nginx)│
+└──────────────┘        Respuesta (HTML)      └──────────────┘
+                         ▲
+                         │
+                         │
+                  ┌──────────────┐
+                  │ Base de Datos│
+                  │ (MySQL, etc.)│
+                  └──────────────┘
+        </code></pre>
+      </section>
+
+
+      <section>
+        <h3>⚙️ Scripting y Automatización</h3>
+        <p>Los scripts en <strong>Bash</strong> permiten automatizar tareas como copias de seguridad o mantenimiento de
+          sistemas. Ejemplo:</p>
+
+        <pre><code>#!/bin/bash
+SRC=\"/home/usuario/proyecto\"
+DST=\"/backup/proyecto-$(date +%F).tar.gz\"
+tar -czf \"$DST\" -C \"$SRC\" .
+echo \"Backup completado: $DST\"</code></pre>
+
+        <p>Este script crea un archivo comprimido con fecha actual y lo almacena en la carpeta <code>/backup</code>.</p>
+      </section>
+
+
+      <section>
+        <h3>📦 Virtualización y Contenedores</h3>
+        <p>La virtualización permite ejecutar varios sistemas operativos en una misma máquina física. Los contenedores,
+          por su parte, aíslan aplicaciones ligeras.</p>
+
+        <pre><code># Crear y ejecutar un contenedor Nginx
+docker run -d --name web -p 8080:80 nginx:stable
+
+# Comprobar estado
+docker ps -a
+docker logs web</code></pre>
+
+        <p>Este comando descarga la imagen oficial de Nginx y la ejecuta en el puerto 8080. Se puede acceder desde el
+          navegador en <code>http://localhost:8080</code>.</p>
+      </section>
+
+      <section>
+        <h3>🧮 Ejemplo Integrador</h3>
+        <p>Supongamos que un cliente accede a un sitio web alojado en un servidor Linux virtualizado con Docker. El
+          flujo sería:</p>
+        <ol>
+          <li>El cliente realiza una petición HTTP al servidor.</li>
+          <li>El contenedor Nginx recibe la solicitud y la reenvía a la aplicación.</li>
+          <li>La aplicación consulta la base de datos.</li>
+          <li>Se devuelve una respuesta HTML al navegador del cliente.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2025 ASIR Docs — Material formativo ampliado.
+    </footer>
+  </div>
+</body>
+
+</html>

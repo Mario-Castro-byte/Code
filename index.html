@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ASIR Docs - Inicio</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16/7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45);
+    }
+
+    .hero-text {
+      position: absolute;
+      z-index: 1;
+      padding: 1rem 2rem;
+    }
+
+    .hero-text h2 {
+      font-size: 2rem;
+      margin: 0 0 0.5rem;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AS</div>
+        <div>
+          <h1>ASIR Docs</h1>
+          <p>Documentación técnica de 1º ASIR</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="contenido.html">Contenido</a></li>
+          <li><a href="recursos.html">Recursos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+
+    <section class="hero" aria-label="Portada principal">
+      <img src="img/portada-asir.jpg" alt="Centro de datos moderno con servidores iluminados en azul">
+      <div class="hero-text">
+        <h2>Bienvenido a ASIR Docs</h2>
+        <p>Tu espacio de documentación, práctica y aprendizaje técnico en sistemas, redes y virtualización.</p>
+      </div>
+    </section>
+
+    <main>
+      <h2>Explora los módulos de 1º ASIR</h2>
+      <p>Este sitio recopila material técnico y formativo de primer curso de Administración de Sistemas Informáticos en
+        Red.</p>
+
+      <ul>
+        <li>🌐 Redes y servicios</li>
+        <li>💻 Sistemas operativos y administración</li>
+        <li>⚙️ Scripting y automatización</li>
+        <li>📦 Virtualización y contenedores</li>
+      </ul>
+
+      <p>Explora la <a href="contenido.html">documentación técnica</a>, revisa los <a href="recursos.html">recursos
+          recomendados</a> y participa enviando tus propias prácticas o mejoras desde la <a href="contacto.html">página
+          de contacto</a>.</p>
+    </main>
+
+    <footer>
+      &copy; 2025 ASIR Docs — Proyecto educativo.
+    </footer>
+  </div>
+</body>
+
+</html>
